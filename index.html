@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Profile Verification Result</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: #d9e1e8;
+    display: flex;
+    justify-content: center;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-screen {
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    background-color: #e4ebf1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* 1. टॉप फिक्स्ड हेडर */
+  .top-header {
+    padding: 18px 20px 14px 20px;
+    background-color: #e4ebf1;
+    flex-shrink: 0;
+  }
+
+  .header-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .back-arrow {
+    font-size: 22px;
+    color: #2c353d;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .header-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #2c353d;
+  }
+
+  .header-subtitle {
+    font-size: 14.5px;
+    color: #525d66;
+    line-height: 1.4;
+  }
+
+  /* 2. बीच का स्क्रॉल होने वाला हिस्सा */
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 16px 20px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroll-area::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scroll-area::-webkit-scrollbar-thumb {
+    background: #c1ccd6;
+    border-radius: 4px;
+  }
+
+  .details-card {
+    background-color: #f4f7f9;
+    border-radius: 16px;
+    padding: 8px 18px 18px 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px 0;
+    border-bottom: 1px solid #e1e6eb;
+  }
+
+  .detail-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .row-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 16px;
+    margin-top: 2px;
+    color: #4b555e;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .row-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: #4b555e;
+    fill: none;
+    stroke-width: 1.7;
+  }
+
+  .row-content {
+    flex: 1;
+  }
+
+  .row-label {
+    font-size: 13px;
+    color: #6b7680;
+    margin-bottom: 4px;
+  }
+
+  .row-value {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #2b343b;
+    line-height: 1.45;
+  }
+
+  /* फोटो का साइज छोटा और सटीक किया गया है */
+  .user-photo {
+    width: 74px;
+    height: 90px;
+    border-radius: 6px;
+    object-fit: cover;
+    margin-top: 6px;
+    border: 1px solid #d0d7de;
+    background-color: #dfe6ec;
+  }
+
+  .last-updated-box {
+    background-color: #e4e9ee;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #525d66;
+  }
+
+  .info-circle {
+    width: 16px;
+    height: 16px;
+    background-color: #4b555e;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* 3. नीचे का फिक्स्ड फुटर */
+  .bottom-footer {
+    padding: 10px 16px 18px 16px;
+    background-color: #e4ebf1;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .disclaimer-text {
+    font-size: 12px;
+    color: #5a6570;
+    margin-bottom: 10px;
+  }
+
+  .done-btn {
+    width: 100%;
+    background-color: #21405f;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .done-btn:active {
+    background-color: #183047;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-screen">
+  <!-- टॉप हेडर (बैक एरो के साथ) -->
+  <div class="top-header">
+    <div class="header-title-row">
+      <a href="javascript:void(0);" onclick="goBack()" class="back-arrow">←</a>
+      <div class="header-title">Aadhar Verification Result</div>
+    </div>
+    <div class="header-subtitle">
+      The following Aadhar have been successfully verified.
+    </div>
+  </div>
+
+  <!-- बीच का स्क्रॉल होने वाला कार्ड -->
+  <div class="scroll-area">
+    <div class="details-card">
+
+      <!-- ID नंबर -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Aadhar</div>
+          <div class="row-value">XXXX XXXX 8315</div>
+        </div>
+      </div>
+
+      <!-- फोटो -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Photo</div>
+          <img src="photo.jpg" alt="Profile Photo" class="user-photo">
+        </div>
+      </div>
+
+      <!-- नाम -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M7 18.5c1.2-2 3-3 5-3s3.8 1 5 3"/></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Name</div>
+          <div class="row-value">Gulbahar Rana</div>
+        </div>
+      </div>
+
+      <!-- जेंडर -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><path d="M19 5l-5.4 5.4M15 5h4v4"/></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Gender</div>
+          <div class="row-value">Male</div>
+        </div>
+      </div>
+
+      <!-- जन्मतिथि -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a1 1 0 011-1h8a1 1 0 011 1v4M12 3v3"/></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Date of Birth</div>
+          <div class="row-value">07-Aug-2008</div>
+        </div>
+      </div>
+
+      <!-- आयु स्थिति -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><text x="7" y="15" font-size="8" fill="#4b555e" stroke="none" font-weight="bold">18+</text></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Age Status</div>
+          <div class="row-value">Adult</div>
+        </div>
+      </div>
+
+      <!-- मोबाइल नंबर -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Mobile Number</div>
+          <div class="row-value">XXXXXX2009</div>
+        </div>
+      </div>
+
+      <!-- पता -->
+      <div class="detail-row">
+        <div class="row-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+        </div>
+        <div class="row-content">
+          <div class="row-label">Address</div>
+          <div class="row-value">
+            S/O: Dilshad Rao, Shamli, 148, Bhaisani islampur, 247777, Bhaisani Islampur, Uttar Pradesh, Shamli, Maisani Ismailpur
+          </div>
+        </div>
+      </div>
+
+      <!-- अपडेट टाइमस्टैम्प -->
+      <div class="last-updated-box">
+        <div class="info-circle">i</div>
+        <div>Data last updated : 18/11/2026 01:56 pm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- नीचे का फिक्स्ड फुटर (बैक फंक्शन के साथ) -->
+  <div class="bottom-footer">
+    <div class="disclaimer-text">Do not store or share without authorization</div>
+    <button class="done-btn" onclick="goBack()">Done</button>
+  </div>
+</div>
+
+<!-- बैक करने वाला जावास्क्रिप्ट -->
+<script>
+  function goBack() {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.close();
+      setTimeout(function() {
+        window.location.href = "about:blank";
+      }, 200);
+    }
+  }
+</script>
+
+</body>
+</html>
